@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   kafka:
     image: apache/kafka:latest
@@ -24,17 +22,16 @@ services:
       - lambdanet
 
   spark:
-    image: bitnami/spark:latest
+    image: apache/spark-py:3.5.0
     container_name: spark
     hostname: spark
     ports:
       - "8080:8080"
       - "4040:4040"
-    environment:
-      - SPARK_MODE=master
     volumes:
       - ./app:/app
       - ./app/batch_output:/app/batch_output
+    command: sleep infinity
     depends_on:
       - kafka
     networks:
