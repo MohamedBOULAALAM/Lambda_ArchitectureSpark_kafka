@@ -82,7 +82,12 @@ Envoyer des messages JSON (un par ligne) :
 
 #### Exécuter le job streaming :
 ```bash
-docker exec -it spark spark-submit /app/streaming_job.py
+docker exec -it spark spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:3.5.0 /app/streaming_job.py
+```
+
+Ou utiliser le script :
+```bash
+docker exec -it spark bash /app/run_streaming.sh
 ```
 
 Le job affiche les agrégations en temps réel dans la console.
