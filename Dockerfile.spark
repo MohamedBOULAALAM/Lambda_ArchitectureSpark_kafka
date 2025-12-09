@@ -2,13 +2,13 @@ FROM python:3.11-slim
 
 # Installation des dépendances système
 RUN apt-get update && apt-get install -y \
-    openjdk-17-jdk \
+    default-jdk \
     wget \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
 # Configuration de JAVA_HOME
-ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+ENV JAVA_HOME=/usr/lib/jvm/default-java
 ENV PATH=$PATH:$JAVA_HOME/bin
 
 # Installation de Spark
