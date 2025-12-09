@@ -48,7 +48,7 @@ docker ps
 
 Exécuter le job batch :
 ```bash
-docker exec -it spark spark-submit /app/batch_job.py
+docker exec -it spark /opt/spark/bin/spark-submit /app/batch_job.py
 ```
 
 Ce job :
@@ -82,7 +82,7 @@ Envoyer des messages JSON (un par ligne) :
 
 #### Exécuter le job streaming :
 ```bash
-docker exec -it spark spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:3.5.0 /app/streaming_job.py
+docker exec -it spark /opt/spark/bin/spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:3.5.0 /app/streaming_job.py
 ```
 
 Ou utiliser le script :
