@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Spark
+*.log
+spark-warehouse/
+metastore_db/
+
+# Outputs
+app/batch_output/*
+!app/batch_output/.gitkeep
+
+# Docker
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
