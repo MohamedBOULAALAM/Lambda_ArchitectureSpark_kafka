@@ -22,7 +22,9 @@ services:
       - lambdanet
 
   spark:
-    image: apache/spark-py:3.5.0
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
     container_name: spark
     hostname: spark
     ports:
@@ -31,7 +33,6 @@ services:
     volumes:
       - ./app:/app
       - ./app/batch_output:/app/batch_output
-    command: sleep infinity
     depends_on:
       - kafka
     networks:
